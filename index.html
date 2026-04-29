@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cronograma Anatomia Medicina 2026</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#12324a">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Medicina 1º ano • 2026</p>
+      <h1>Anatomia Sistêmica e Topográfica</h1>
+      <p class="sub">Cronograma operacional com fotos, status e observações</p>
+    </div>
+    <button id="installBtn" class="install hidden">Instalar</button>
+  </header>
+
+  <section class="info">
+    <div><b>Período letivo:</b> 13/03/2026 a 05/12/2026</div>
+    <div><b>Fim do 1º semestre:</b> 11/07/2026</div>
+    <div><b>Recesso:</b> 20/07/2026 a 31/07/2026</div>
+    <div><b>Avaliação final:</b> 07 a 12/12/2026</div>
+  </section>
+
+  <main class="app">
+    <section class="controls">
+      <input id="search" type="search" placeholder="Buscar por tema, data, professora..." />
+      <select id="filterTipo">
+        <option value="">Todos os tipos</option>
+        <option value="T">Teórica</option>
+        <option value="P">Prática</option>
+        <option value="PROVA">Prova</option>
+        <option value="FERIADO">Feriado</option>
+      </select>
+      <select id="filterStatus">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="preparar">Preparar</option>
+        <option value="concluida">Concluída</option>
+        <option value="alterada">Alterada</option>
+      </select>
+      <button id="exportBtn">Exportar JSON</button>
+      <label class="importBtn">
+        Importar JSON
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </label>
+    </section>
+
+    <section class="legend">
+      <span><i class="dot teoria"></i>Teórica</span>
+      <span><i class="dot pratica"></i>Prática</span>
+      <span><i class="dot prova"></i>Prova</span>
+      <span><i class="dot feriado"></i>Feriado</span>
+    </section>
+
+    <section id="cards" class="cards"></section>
+  </main>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="cardHead">
+        <div>
+          <span class="badge"></span>
+          <h2></h2>
+          <p class="meta"></p>
+        </div>
+        <select class="status">
+          <option value="pendente">Pendente</option>
+          <option value="preparar">Preparar</option>
+          <option value="concluida">Concluída</option>
+          <option value="alterada">Alterada</option>
+        </select>
+      </div>
+
+      <p class="content"></p>
+
+      <div class="fields">
+        <label>Responsável / professora
+          <input class="prof" type="text">
+        </label>
+        <label>Observações da aula
+          <textarea class="obs" rows="3" placeholder="Ex.: aula alterada, alunos apresentaram, revisar material..."></textarea>
+        </label>
+        <label class="fileBox">Adicionar fotos desta aula
+          <input class="photoInput" type="file" accept="image/*" multiple>
+        </label>
+      </div>
+
+      <div class="photos"></div>
+    </article>
+  </template>
+
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
